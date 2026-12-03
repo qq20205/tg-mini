@@ -249,10 +249,6 @@
       box.style.background = v;
       box.textContent = "";
       box.title = k + " " + v;
-      const label = el("div", "", v);
-      label.style.fontSize = "9px";
-      label.style.color = "rgba(255,255,255,.55)";
-      label.style.marginTop = "-14px";
       sw.appendChild(box);
 
       const tr = document.createElement("tr");
@@ -261,8 +257,8 @@
       t.appendChild(tr);
     }
 
-    const scheme = (tg && tg.colorScheme) || "light";
-    document.body.classList.toggle("light", scheme === "light" && !inTG ? true : scheme === "light");
+    const scheme = (tg && tg.colorScheme) || "dark";
+    document.body.classList.toggle("light", scheme === "light");
   }
 
   /* ---------------- 能力 ---------------- */
