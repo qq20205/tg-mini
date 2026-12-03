@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>TG 信息台</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>信息台</h1>
+    </div>
+    <button id="themeBtn" class="ghost" title="切换主题">◐</button>
+  </header>
+
+  <div id="demoHint" class="banner hidden">
+    当前不在 Telegram 里打开，显示的是演示数据。在 TG 里通过 Bot 打开才会读到你的真实资料。
+  </div>
+
+  <main id="main">
+
+    <section class="card hero">
+      <div class="avatar" id="avatar">?</div>
+      <div class="who">
+        <div class="nameRow">
+          <span id="userName" class="name">加载中…</span>
+          <span id="premiumBadge" class="badge hidden">PREMIUM</span>
+        </div>
+        <div id="userHandle" class="handle">@—</div>
+        <div id="userMeta" class="meta">—</div>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <div class="stat"><div class="k">平台</div><div class="v" id="sPlatform">—</div></div>
+      <div class="stat"><div class="k">客户端版本</div><div class="v" id="sVersion">—</div></div>
+      <div class="stat"><div class="k">配色</div><div class="v" id="sScheme">—</div></div>
+      <div class="stat"><div class="k">视口高度</div><div class="v" id="sViewport">—</div></div>
+    </div>
+
+    <section class="card">
+      <h2>能拿到的全部信息</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="env">运行环境</button>
+        <button class="tab" data-tab="init">initData</button>
+        <button class="tab" data-tab="theme">主题色</button>
+      </div>
+      <div class="tabPane" data-pane="env"><table class="kv" id="envTable"></table></div>
+      <div class="tabPane hidden" data-pane="init">
+        <table class="kv" id="initTable"></table>
+        <div class="rawWrap">
+          <div class="rawHead">
+            <span>原始 initData</span>
+            <button class="mini" id="copyInit">复制</button>
+          </div>
+          <pre id="rawInit" class="raw">—</pre>
+        </div>
+        <div class="rawWrap">
+          <div class="rawHead"><span>initDataUnsafe</span></div>
+          <pre id="rawUnsafe" class="raw">—</pre>
+        </div>
+      </div>
+      <div class="tabPane hidden" data-pane="theme">
+        <div id="swatches" class="swatches"></div>
+        <table class="kv" id="themeTable"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>能力清单 <span id="capScore" class="score">—</span></h2>
+      <p class="sub">打勾的是这个客户端真的支持、能用的接口。</p>
+      <div id="capList" class="caps"></div>
+    </section>
+
+    <section class="card">
+      <h2>动手试试</h2>
+      <div class="btnRow">
+        <button class="btn" data-act="haptic">触感反馈</button>
+        <button class="btn" data-act="alert">弹窗</button>
+        <button class="btn" data-act="confirm">确认框</button>
+        <button class="btn" data-act="popup">自定义弹窗</button>
+        <button class="btn" data-act="clip">读剪贴板</button>
+        <button class="btn" data-act="clipwrite">写剪贴板</button>
+        <button class="btn" data-act="locate">定位</button>
+        <button class="btn" data-act="qr">扫码</button>
+        <button class="btn" data-act="mainbtn">主按钮</button>
+        <button class="btn" data-act="share">分享</button>
+        <button class="btn" data-act="inline">内联查询</button>
+        <button class="btn" data-act="link">打开链接</button>
+      </div>
+      <div id="actLog" class="log">等待操作…</div>
+    </section>
+
+    <section class="card">
+      <h2>云便签</h2>
+      <p class="sub">写进 Telegram CloudStorage，换设备登录同一个账号还在。</p>
+      <textarea id="noteInput" class="input" rows="3" maxlength="200" placeholder="随手记一句，存在 TG 云端…"></textarea>
+      <div class="btnRow tight">
+        <button class="btn primary" id="noteSave">保存到云</button>
+        <button class="btn" id="noteLoad">读取</button>
+        <button class="btn danger" id="noteClear">清空</button>
+      </div>
+      <div id="noteList" class="notes"></div>
+    </section>
+
+    <section class="card">
+      <h2>新玩法</h2>
+
+      <div class="play">
+        <div class="playHead">
+          <span class="playTitle">每日一签</span>
+          <button class="mini" id="drawBtn">抽一签</button>
+        </div>
+        <div class="slip" id="slip">点上面的按钮，看看今天的签</div>
+      </div>
+
+      <div class="play">
+        <div class="playHead">
+          <span class="playTitle">专注计时</span>
+          <span class="playRight">
+            <button class="mini" data-min="1">1 分钟</button>
+            <button class="mini" data-min="5">5 分钟</button>
+            <button class="mini danger" id="focusStop">停</button>
+          </span>
+        </div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+
+      <div class="play">
+        <div class="playHead">
+          <span class="playTitle">资料名片</span>
+          <button class="mini" id="cardBtn">生成</button>
+        </div>
+        <canvas id="nameCard" width="640" height="360" class="cardCanvas hidden"></canvas>
+        <a id="cardDownload" class="btn primary hidden" download="tg-card.png">保存这张名片</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span id="footerNote">—</span>
+    <a href="https://github.com/qq20205/tg-mini" target="_blank" rel="noopener">源码</a>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
