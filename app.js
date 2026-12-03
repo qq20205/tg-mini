@@ -116,7 +116,7 @@
     if (!tg) {
       $("sPlatform").textContent = "浏览器";
       $("sVersion").textContent = "—";
-      $("sScheme").textContent = "light";
+      $("sScheme").textContent = "—";
       $("sViewport").textContent = window.innerHeight + "px";
     } else {
       $("sPlatform").textContent = tg.platform || "—";
@@ -276,7 +276,7 @@
       ["生物识别", "BiometricManager", !!(tg && tg.BiometricManager)],
       ["剪贴板读取", "clipboard", hasFn(navigator.clipboard, "readText")],
       ["剪贴板写入", "clipboard", hasFn(navigator.clipboard, "writeText")],
-      ["系统通知", "__", hasFn(window, "Notification")],
+      ["系统通知", "Notification", hasFn(window, "Notification")],
       ["内联查询", "switchInlineQuery", hasFn(tg, "switchInlineQuery")],
       ["分享链接", "shareURL", hasFn(tg, "shareURL")],
       ["发送数据", "sendData", hasFn(tg, "sendData")],
